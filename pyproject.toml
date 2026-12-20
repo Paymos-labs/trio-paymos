@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trio-paymos"
+version = "1.0.0"
+description = "Idiomatic Trio structured-concurrency async client, invoice settlement watcher, and webhook verifier for the Paymos Merchant API v1"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "Alex Volkov", email = "alex@paymos.io" },
+]
+maintainers = [
+  { name = "Paymos Labs", email = "support@paymos.io" },
+]
+keywords = [
+  "trio",
+  "structured-concurrency",
+  "async",
+  "httpx",
+  "paymos",
+  "payments",
+  "crypto",
+  "stablecoins",
+  "usdt",
+  "usdc",
+  "xaut",
+  "webhooks",
+  "hmac",
+  "rfc9457",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: Trio",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = [
+  "trio>=0.25.0",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-trio>=0.8.0",
+  "pyflakes>=3.2.0",
+  "build>=1.2.1",
+  "twine>=6.1.0",
+]
+
+[project.urls]
+Homepage = "https://paymos.io/docs/overview"
+Documentation = "https://paymos.io/docs/server-sdks"
+Repository = "https://github.com/Paymos-labs/trio-paymos"
+Issues = "https://github.com/Paymos-labs/trio-paymos/issues"
+Changelog = "https://github.com/Paymos-labs/trio-paymos/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+trio_paymos = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
